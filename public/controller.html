@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Control - SLASH ARENA</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="controller-page">
+  <main class="controller">
+    <div class="brand">SLASH<span>ARENA</span></div>
+    <div id="connectView" class="controller-card">
+      <p class="eyebrow">CONTROL DE ESPADA</p>
+      <h1>ÚNETE A<br><em>LA ARENA</em></h1>
+      <p class="muted">Código de partida</p>
+      <input id="roomInput" maxlength="6" autocomplete="off" placeholder="ABC123">
+      <button id="connectBtn">CONECTAR</button>
+      <p id="connectMessage" class="tiny"></p>
+    </div>
+    <div id="controlView" class="controller-card hidden">
+      <p class="eyebrow">CELULAR CONECTADO</p>
+      <h1>CONTROLA<br><em>LA ESPADA</em></h1>
+      <div class="sensor-orb" id="sensorOrb"><span>SLASH</span></div>
+      <p id="sensorStatus" class="muted">Activa los sensores para comenzar.</p>
+      <button id="enableBtn">ACTIVAR MOVIMIENTO</button>
+      <p class="tiny">Sujeta el celular con firmeza y haz movimientos controlados en el aire. No golpees a personas ni objetos.</p>
+      <div class="sensitivity">
+        <label for="sensitivity">SENSIBILIDAD</label>
+        <input id="sensitivity" type="range" min="1" max="10" value="5">
+      </div>
+    </div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+:root{--cyan:#67f5ff;--violet:#9b6cff;--pink:#ff4fc8;--bg:#070812}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#1c1740 0,#090a18 48%,#05060d 100%);color:#f6f5ff;font-family:Rajdhani,Arial,sans-serif}
+.arena-page{min-height:100vh;padding:18px;display:flex;justify-content:center;align-items:center}
+.arena{width:min(1200px,100%)}
+.topbar,.footer{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 16px}
+.brand{font:900 20px Orbitron,sans-serif;letter-spacing:2px}.brand span{color:var(--cyan);margin-left:5px}
+.status{font-size:15px;color:#c9c9db;display:flex;gap:9px;align-items:center}
+.status i{width:9px;height:9px;border-radius:50%;background:#f5b84d;box-shadow:0 0 12px currentColor}
+.status i.on{background:#62ffb0;color:#62ffb0}
+.game-shell{position:relative;width:100%;height:min(72vh,700px);min-height:460px;border:1px solid #514a83;border-radius:18px;overflow:hidden;background:#090b1c;box-shadow:0 0 55px #5941b833,inset 0 0 40px #4b3c8733}
+#game{width:100%;height:100%;display:block}
+.hud{position:absolute;z-index:2;top:18px;left:22px;right:22px;display:flex;justify-content:space-between;pointer-events:none;font-family:Orbitron}
+.hud div{display:flex;flex-direction:column;gap:4px}.hud small{font-size:10px;letter-spacing:2px;color:#9ba1c5}.hud strong{font-size:25px;color:white;text-shadow:0 0 12px var(--cyan)}
+.center-hud{text-align:center}.right-hud{text-align:right}
+.overlay,.game-message{position:absolute;inset:0;display:grid;place-items:center;background:#070812b8;backdrop-filter:blur(8px);z-index:5;padding:18px}
+.hidden{display:none!important}
+.panel{width:min(430px,100%);padding:28px;border:1px solid #7564b8;border-radius:18px;text-align:center;background:linear-gradient(145deg,#17142b,#0b0d1c);box-shadow:0 0 55px #7856d633}
+.panel.compact{width:min(390px,100%)}
+.eyebrow{font:700 10px Orbitron;color:var(--cyan);letter-spacing:3px}
+h1,h2{font:900 clamp(30px,5vw,48px)/1.05 Orbitron;margin:15px 0}
+h1 em,h2 em{font-style:normal;color:var(--pink);text-shadow:0 0 18px #ff4fc866}
+.muted{color:#c1c1d5;font-size:18px}.tiny{font-size:13px;color:#8588a7;line-height:1.35}
+.qr-frame{width:166px;height:166px;background:white;padding:8px;border-radius:10px;margin:18px auto}
+#qr canvas,#qr img{width:150px!important;height:150px!important}
+.room-code{font:600 13px Orbitron;letter-spacing:2px;color:#a8abc5}.room-code strong{color:white;font-size:19px;margin-left:8px}
+button{border:0;border-radius:8px;padding:14px 20px;background:linear-gradient(90deg,#8c5bff,#e64bc9);color:white;font:800 13px Orbitron;letter-spacing:1px;cursor:pointer;box-shadow:0 0 25px #a14fff44}
+button:disabled{opacity:.55;cursor:wait}
+.footer{font-size:14px;color:#777b9d}.footer span:first-child{font:700 10px Orbitron;letter-spacing:2px;color:#a6a6c0}
+.controller-page{min-height:100vh;display:grid;place-items:center;padding:18px}
+.controller{width:min(440px,100%);text-align:center}
+.controller-card{margin-top:22px;padding:25px 20px;border:1px solid #62548f;border-radius:20px;background:linear-gradient(145deg,#17142b,#0b0d1c);box-shadow:0 0 50px #7856d633}
+.controller-card h1{font-size:34px}
+.controller-card input:not([type=range]){width:100%;padding:14px;background:#080a17;border:1px solid #514a83;border-radius:8px;color:white;text-align:center;font:700 22px Orbitron;letter-spacing:5px;margin:10px 0 15px}
+.controller-card button{width:100%}
+.sensor-orb{width:145px;height:145px;border-radius:50%;margin:22px auto;border:2px solid var(--cyan);display:grid;place-items:center;background:radial-gradient(circle,#263b60,#101124 65%);box-shadow:0 0 35px #67f5ff55,inset 0 0 25px #67f5ff33;transition:transform .08s}
+.sensor-orb span{font:800 18px Orbitron;color:var(--cyan);letter-spacing:2px}
+.sensitivity{margin-top:18px;text-align:left;color:#aeb0ca;font-size:13px}.sensitivity input{width:100%;accent-color:#d45aff}
+@media(max-width:600px){.arena-page{padding:8px}.game-shell{min-height:440px;height:78vh}.topbar{padding:7px 4px 12px}.brand{font-size:16px}.status{font-size:12px}.footer{font-size:11px}.panel{padding:20px}}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SLASH ARENA</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="arena-page">
+  <main class="arena">
+    <header class="topbar">
+      <div class="brand">SLASH<span>ARENA</span></div>
+      <div class="status"><i id="statusDot"></i><span id="statusText">Preparando conexión…</span></div>
+    </header>
+
+    <section class="game-shell">
+      <canvas id="game"></canvas>
+      <div class="hud">
+        <div><small>PUNTOS</small><strong id="score">0000</strong></div>
+        <div class="center-hud"><small>RÉCORD</small><strong id="best">0000</strong></div>
+        <div class="right-hud"><small>COMBO</small><strong id="combo">x0</strong></div>
+      </div>
+
+      <div class="overlay" id="joinOverlay">
+        <div class="panel">
+          <p class="eyebrow">JUEGO DE MOVIMIENTO REAL</p>
+          <h1>PREPARA<br><em>TU ESPADA</em></h1>
+          <p class="muted">Conecta tu celular para convertirlo en el control de la espada.</p>
+          <div class="qr-frame"><div id="qr">Generando QR…</div></div>
+          <div class="room-code">CÓDIGO <strong id="roomCode">------</strong></div>
+          <p class="tiny">Escanea el QR con tu celular. Ambos dispositivos deben tener internet.</p>
+          <button id="startBtn" disabled>ESPERANDO CELULAR…</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="startOverlay">
+        <div class="panel compact">
+          <p class="eyebrow">CONEXIÓN LISTA</p>
+          <h2>¿LISTO PARA<br><em>CORTAR?</em></h2>
+          <p class="muted">Los objetivos aparecerán desde el fondo.</p>
+          <button id="playBtn">INICIAR PARTIDA</button>
+        </div>
+      </div>
+
+      <div class="game-message hidden" id="endOverlay">
+        <div class="panel compact">
+          <p class="eyebrow">FIN DE PARTIDA</p>
+          <h2>BUENA<br><em>BATALLA</em></h2>
+          <p class="muted">Puntuación: <strong id="finalScore">0</strong></p>
+          <button id="againBtn">JUGAR OTRA VEZ</button>
+        </div>
+      </div>
+    </section>
+    <footer class="footer"><span>SLASH ARENA</span><span>Muévete con control · Corta con precisión</span></footer>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>
